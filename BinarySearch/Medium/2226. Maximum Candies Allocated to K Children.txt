@@ -1,0 +1,29 @@
+class Solution {
+    public int maximumCandies(int[] candies, long k) {
+        int max = max(candies,0);
+        return binarySearch(candies,0,max,k);
+    }
+    private boolean isPossible(int[] nums, int limit, long k){
+        int n = nums.length;
+        long count = 0;
+        for(int i = 0;i<n;i++){
+            count +=nums[i]/limit;
+        }
+        if(count >= k )return true;
+        return false;
+    }
+    private int binarySearch(int[] nums, int start, int end, long k){
+        int mid = start + (end- start+1)/2;
+        if(start>=end)return start;
+        if(isPossible(nums,mid,k)){
+            return binarySearch(nums,mid,end,k);
+        }else{
+            return binarySearch(nums,start,mid-1,k);
+        }
+    }
+    private int max(int[] nums, int n){
+        if(n==nums.length)return 0;
+        int max = max(nums,n+1);
+        return Math.max(max,nums[n]);
+    }
+}

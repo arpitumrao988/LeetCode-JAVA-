@@ -1,0 +1,55 @@
+//746. Min Cost Climbing Stairs
+
+// solution 1 exhaustive
+class Solution1 {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        return Math.min(helper(cost,0,n),helper(cost,1,n));
+    }
+    public int helper(int[] cost, int i, int n)
+    {
+        if(i >= n)return 0;
+            int left = cost[i]+helper(cost,i+1,n);
+            int right = cost[i]+helper(cost,i+2,n);
+            int min = Math.min(left,right);
+            return min;
+    }
+}
+
+// memoization
+
+class Solution2 {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        int[] dp = new int[n+1];
+        Arrays.fill(dp,-1);
+        return Math.min(helper(cost,0,n,dp),helper(cost,1,n,dp));
+    }
+    public int helper(int[] cost, int i, int n,int[] dp)
+    {
+        if(i >= n)return 0;
+        if(dp[i]!=-1)return dp[i];
+            int left = cost[i]+helper(cost,i+1,n,dp);
+            int right = cost[i]+helper(cost,i+2,n,dp);
+            int min = Math.min(left,right);
+            dp[i]= min;
+            return min;
+    }
+}
+//tabulation 
+
+class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        int[] dp = new int[n + 2];
+
+        // Base cases
+        dp[n] = 0;
+        dp[n+1] = 0;
+        for (int i = n-1; i >= 0; i--) {
+            dp[i] = cost[i]+Math.min(dp[i+1],dp[i+2]);
+        }
+
+        return Math.min(dp[0], dp[1]);
+    }
+}
