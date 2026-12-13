@@ -1,0 +1,48 @@
+class Info{
+    int sum ;
+    int max;
+    public Info(int sum, int max){
+        this.sum = sum;
+        this.max = max;
+    }
+}
+class Solution {
+    public int shipWithinDays(int[] weights, int days) {
+        Info temp = maxAndSum(weights);
+        return binarySearch(weights,temp.max,temp.sum,days);
+    }
+    private boolean isPossible(int[] nums, int k, int limit){
+        int n = nums.length;
+        int required = 0;
+        int sum = 0;
+        for(int i = 0;i<n;i++){
+            sum += nums[i];
+            if(sum >limit){
+                required++;
+                sum = nums[i];
+            }
+        }
+        required++;
+        if(required>k)return false;
+        return true;
+    }
+    private int binarySearch(int[] nums, int start, int end, int k){
+        int mid = start + (end-start)/2;
+        if(start>=end) return start;
+        if(isPossible(nums,k,mid)){
+            return binarySearch(nums,start,mid,k);
+        }else{
+            return binarySearch(nums,mid+1,end,k);
+        }
+    }
+    private Info maxAndSum(int[] nums){
+        int max = 0;
+        int sum = 0;
+        int n = nums.length;
+        for(int i = 0;i<n;i++){
+            sum += nums[i];
+            if(max<nums[i])max = nums[i];
+        }
+        return new Info(sum,max);
+    }
+}
