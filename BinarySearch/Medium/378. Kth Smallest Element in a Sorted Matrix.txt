@@ -1,0 +1,40 @@
+class Solution {
+    public int kthSmallest(int[][] matrix, int k) {
+        int n = matrix.length;
+        // int[] arr = new int[n*n];
+        // int p = 0;
+        // for(int i = 0;i<n;i++){
+        //     for(int j = 0;j<n;j++){
+        //         arr[p] = matrix[i][j];
+        //         p++;
+        //     }
+        // }
+        // Arrays.sort(arr);
+        // return arr[k-1];
+        return binarySearch(matrix,matrix[0][0],matrix[n-1][n-1],k);
+
+    }
+    private boolean isPossible(int[][] matrix, int limit, int target){
+        int count = 0;
+        int n = matrix.length;
+        int i = n-1;
+        for(int k = 0 ;k<n;k++){
+            while( i>=0 && matrix[i][k]>target){
+                i--;
+            }
+            if(i<0) break;
+            count += i+1;
+        }
+        if(count>=limit)return true;
+        return false;
+    }
+    private int binarySearch(int[][] matrix, int start, int end, int limit){
+        int mid = start +(end-start)/2;
+        if(start>=end)return start;
+        if(isPossible(matrix,limit,mid)){
+            return binarySearch(matrix,start,mid,limit);
+        }else{
+            return binarySearch(matrix,mid+1,end,limit);
+        }
+    }
+}
