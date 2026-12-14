@@ -1,0 +1,30 @@
+class Solution {
+    public int minimumSize(int[] nums, int maxOperations) {
+        int max = 0;
+        int n = nums.length;
+        for(int i = 0;i<n;i++){
+            if(nums[i]>max)max = nums[i];
+        }
+        return binarySearch(nums,1,max,maxOperations);
+    }
+    // how we check that limit is feasible or not? so we find out if every bag has that limit no of ball then how many operation required , and id=f required operation is less or equal to maxOperation then return true otherwise false;
+    boolean isPossible(int[] nums, int maxOperations, int limit){
+        int n = nums.length;
+        int totalRequiredOperation = 0;
+        for(int i = 0;i<n;i++){
+            int requiredBag = (int)Math.ceil((double)nums[i]/limit);
+            totalRequiredOperation += requiredBag - 1 ;
+        }
+        if(totalRequiredOperation<=maxOperations)return true;
+        return false;
+    }
+    private int binarySearch(int[] nums, int start, int end, int maxOperations){
+        int mid = start + (end - start )/2;
+        if(start>=end)return start;
+        if(isPossible(nums, maxOperations, mid)){
+            return binarySearch(nums,start,mid,maxOperations);
+        }else{
+            return binarySearch(nums,mid+1,end,maxOperations);
+        }
+    }
+}
