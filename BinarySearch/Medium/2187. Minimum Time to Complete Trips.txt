@@ -1,0 +1,29 @@
+class Solution {
+    public long minimumTime(int[] time, long totalTrips) {
+        int max = 0;
+        int n = time.length;
+        for(int i = 0;i<n;i++){
+            if(time[i]>max)max = time[i];
+        }
+        return binarySearch(time,1,max*totalTrips,totalTrips);
+    }
+    // what we do here? for in search space , every time we find out total no of trip and that time is feasible if no of trip is greater or equal other wise not
+    private boolean isPossible(int[] time, long totalTrips, long timeLimit){
+        int n = time.length;
+        long  requiredTrip = 0;
+        for(int i = 0;i<n;i++){
+            requiredTrip += timeLimit/time[i];
+        }
+        if(requiredTrip>=totalTrips)return true;
+        return false;
+    }
+    private long binarySearch(int[] time, long start, long end, long totalTrips){
+        long mid = start + (end - start)/2;
+        if(start>=end)return start;
+        if(isPossible(time, totalTrips, mid)){
+            return binarySearch(time, start, mid, totalTrips);
+        }else{
+            return binarySearch(time,mid+1,end,totalTrips);
+        }
+    }
+}
