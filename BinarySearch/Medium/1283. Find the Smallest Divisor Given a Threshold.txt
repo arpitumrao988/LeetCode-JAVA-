@@ -1,0 +1,28 @@
+class Solution {
+    public int smallestDivisor(int[] nums, int threshold) {
+        int max = 0;
+        int n = nums.length;
+        for(int i = 0;i<n;i++){
+            if(nums[i]>max)max = nums[i];
+        }
+        return binarySearch(nums,1,max,threshold);
+    }
+    boolean isPossible(int[] nums, int threshold, int limit){
+        int n = nums.length;
+        int totalSum = 0;
+        for(int i = 0;i<n;i++){
+             totalSum += (int)Math.ceil((double)nums[i]/limit);   
+        }
+        if(totalSum<=threshold)return true;
+        return false;
+    }
+    private int binarySearch(int[] nums, int start, int end, int threshold){
+        int mid = start + (end - start )/2;
+        if(start>=end)return start;
+        if(isPossible(nums, threshold, mid)){
+            return binarySearch(nums,start,mid,threshold);
+        }else{
+            return binarySearch(nums,mid+1,end,threshold);
+        }
+    }
+}

@@ -1,0 +1,29 @@
+class Solution {
+    public long repairCars(int[] ranks, long cars) {
+        int min = Integer.MAX_VALUE;
+        int n = ranks.length;
+        for(int i = 0;i<n;i++){
+            if(ranks[i]<min)min = ranks[i];
+        }
+        return binarySearch(ranks,min,min*cars*cars,cars);
+    }
+    //what we do for check feasibility ? for particular time we find out how much car washed by every mechanics with in that time limit and if that nop of cars is greater or eqaul then that time is feasible other wise not
+    private boolean isPossible(int[] ranks, long timeLimit, long cars){
+        int n = ranks.length;
+        int washedCar = 0;
+        for(int i = 0;i<n;i++){
+            washedCar += Math.sqrt(timeLimit/ranks[i]);
+        }
+        if(washedCar>=cars)return true;
+        return false;
+    }
+    private long binarySearch(int[] ranks, long start, long end, long cars){
+        long mid = start + (end-start)/2;
+        if(start>=end)return start;
+        if(isPossible(ranks,mid,cars)){
+            return binarySearch(ranks,start,mid,cars);
+        }else{
+            return binarySearch(ranks,mid+1,end,cars);
+        }
+    }
+}
