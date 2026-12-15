@@ -1,0 +1,47 @@
+class Solution {
+    // public int smallestDistancePair(int[] nums, int k) {
+    //     int n = nums.length;
+    //     ArrayList<Integer>ls = new ArrayList<>();
+    //     for(int i = 0;i<n;i++){
+    //         for(int j = i+1;j<n;j++){
+    //             ls.add(Math.abs(nums[i]-nums[j]));
+    //         }
+    //     }
+    //     Collections.sort(ls);
+    //     return ls.get(k-1);
+    // }
+        public int smallestDistancePair(int[] nums, int k) {
+           Arrays.sort(nums);
+           int n = nums.length;
+           //search space : we have distance search space lower bound will be 0 and upper bound will be maximum distance in pair in array
+           return binarySearch(nums,0,nums[n-1]-nums[0],k); 
+        }
+        //we have distance search space so for every distance we find out how much pair is available in the array if it is more tah or at least k then that distance is feasible otherwise not 
+        private boolean isPossible(int[] nums, int k, int limit){
+            int left = 0;
+            int right = 0;
+            int n = nums.length;
+            int totalPair = 0;
+            //to find out pair we follow two pointer approach and find out every pair which will end on right , by this way we find out all suitable pairs
+            while(left <n && right<n){
+                int temp = nums[right] - nums[left];
+                if(temp<=limit){
+                    totalPair += right - left;
+                    right++;
+                }else{
+                    left++;
+                }
+            }
+            if(totalPair>=k)return true;
+            return false;
+        }
+        private int binarySearch(int[] nums, int start, int end, int k){
+            int mid = start + (end - start)/2;
+            if(start>=end)return start;
+            if(isPossible(nums,k,mid)){
+                return binarySearch(nums, start, mid,k);
+            }else{
+                return binarySearch(nums, mid+1,end,k);
+            }
+        }
+}
