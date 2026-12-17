@@ -1,0 +1,22 @@
+class Solution {
+    public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>>result = new ArrayList<>();
+        List<Integer>ls = new ArrayList<>();
+        helper(n,1,k,result,ls);
+        return result;
+    }
+    private void helper(int n, int start, int k, List<List<Integer>>result,List<Integer>ls){
+        if(ls.size()==k){
+            result.add(new ArrayList<>(ls));
+            return;
+        }
+        //here we miss return statement so if we not include it here then after size two it will make more combination like subset +
+        //here we prune ineffecient remaining branch
+        int required = k - ls.size();
+        for(int i = start;i<=n-required+1;i++){
+            ls.add(i);
+            helper(n,i+1,k,result,ls);
+            ls.remove(ls.size()-1);
+        }
+    }
+}

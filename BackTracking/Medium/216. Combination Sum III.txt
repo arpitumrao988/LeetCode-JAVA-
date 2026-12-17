@@ -1,0 +1,25 @@
+class Solution {
+    public List<List<Integer>> combinationSum3(int k, int n) {
+        List<List<Integer>>result = new ArrayList<>();
+        List<Integer>ls = new ArrayList<>();
+        helper(k,n,1,result,ls,0);
+        return result; 
+    }
+    private void helper(int k,int target, int start, List<List<Integer>>result,List<Integer>ls,int sum){
+        if(sum==target && ls.size()==k){
+            result.add(new ArrayList<>(ls));
+            return ;
+        }
+        int required = k - ls.size();
+        for(int i = start;i<=9-required+1;i++){
+            //here we will prune the duplicate branch
+            if(sum+i>target)break;
+            ls.add(i);
+            // sum +=candidates[i];
+            //here question stated that we can choose any number unlimited time so we not increment start by i+1
+            helper(k,target,i+1,result,ls,sum+i);
+            int temp = ls.remove(ls.size()-1);
+            // sum = sum - temp;
+        }
+    }
+}
