@@ -1,0 +1,33 @@
+class Solution {
+    public List<String> generateParenthesis(int n) {
+        List<String>result = new ArrayList<>();
+        StringBuilder path = new StringBuilder();
+      helper(n,0,0,result,path);
+      return result;  
+    }
+    private void helper(int n, int open, int close,
+                    List<String> result,
+                    StringBuilder path) {
+    // Base case
+    if(path.length() == 2*n){
+        result.add(new String(path));
+        return;//the function will terminate implicitly here we dont need to mention return , because when open == close == n then it implicitly return 
+    }
+    if (open < n) {//open is always less or equal to n 
+        // Choose '('
+        path.append('(');
+        // Explore
+        helper(n,open+1,close, result,path);
+        // Undo
+        path.deleteCharAt(path.length()-1);
+    }
+    if (close < open) {//close is always is less or equal to open then it will well formend prenthesis
+        // Choose ')'
+        path.append(')');
+        // Explore
+        helper(n,open,close+1,result,path);
+        // Undo
+        path.deleteCharAt(path.length()-1);
+    }
+}
+}
