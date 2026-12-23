@@ -1,0 +1,40 @@
+class Solution {
+    public List<String> letterCombinations(String digits) {
+        String[] mapping = {
+            "",     // 0
+            "",     // 1
+            "abc",  // 2
+            "def",  // 3
+            "ghi",  // 4
+            "jkl",  // 5
+            "mno",  // 6
+            "pqrs", // 7
+            "tuv",  // 8
+            "wxyz"  // 9
+        };
+        List<String>result = new ArrayList<>();
+        StringBuilder path = new StringBuilder();
+        helper(digits,0,mapping,result,path);
+        return result;
+    }
+    private void helper(String digits, int index,
+                    String[] mapping,
+                    List<String> result,
+                    StringBuilder path) {
+
+    // Base case
+    if(index == digits.length()){
+        result.add(new String(path));
+        return;
+    }
+    String choices = mapping[digits.charAt(index) - '0'];
+    for (int i = 0; i < choices.length(); i++) {
+        // Choose
+        path.append(choices.charAt(i));
+        // Explore
+        helper(digits,index+1,mapping,result,path);
+        // Undo
+        path.deleteCharAt(path.length()-1);
+    }
+}
+}

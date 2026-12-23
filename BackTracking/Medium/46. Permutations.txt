@@ -1,0 +1,63 @@
+class Solution {
+    public List<List<Integer>> permute(int[] nums) {
+        // Initialize result, ls and visited
+        List<List<Integer>>result = new ArrayList<>();
+        List<Integer>ls = new ArrayList<>();
+        boolean[]visited = new boolean[nums.length]; 
+        // Call helper
+        // helper(nums,visited,result,ls);
+        helper(nums,0,result);
+        return result;
+    }
+    // private void helper(int[] nums, boolean[] visited,
+    //                     List<List<Integer>> result,
+    //                     List<Integer> ls) {
+    //     // Base case
+    //     if(ls.size()==nums.length){
+    //         result.add(new ArrayList<>(ls));
+    //         return;
+    //     }
+    //     //here we always start i = 0 because we will see the visited array first and select non selected , non selected element may be first or may be third many possible position so we will start from first
+    //     for (int i = 0; i < nums.length; i++) {
+
+    //         // Skip already selected elements
+    //         if(visited[i]==true) continue;
+
+    //         // Choose
+    //         ls.add(nums[i]);
+    //         visited[i] = true;
+
+    //         // Explore
+    //         helper(nums,visited,result,ls);
+    //         // Undo
+    //         ls.remove(ls.size()-1);
+    //         visited[i] = false;
+    //     }
+    // }
+    private void helper(int[] nums, int index,
+                    List<List<Integer>> result) {
+    // Base case
+    if(index==nums.length){
+        List<Integer> temp = new ArrayList<>();
+        for (int num : nums) {
+            temp.add(num);
+        }
+        result.add(temp);
+                return ;
+        } 
+//here i alsways start from index because previous we will have fixed that element
+    for (int i = index; i < nums.length; i++) {
+        // Choose: swap
+        swap(nums,index,i);
+        // Explore
+        helper(nums,index+1,result);
+        // Undo: swap again
+        swap(nums,index,i);
+    }
+}
+    private void swap(int[] nums,int i , int j){
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
+    }
+}
